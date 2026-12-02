@@ -29,3 +29,14 @@ Print in dit geval enkel het eerste advies in de lijst.
 Maak voor dit script gebruik van de API: https://api.adviceslip.com/ .
 Alle informatie is op deze pagina terug te vinden. Je zal dus zelf moeten bepalen welk endpoint je gebruikt, en hoe deze werkt.
 """
+import requests, json
+Topic = input("Topic for advice: ")
+url = f"https://api.adviceslip.com/advice/search/{Topic}"
+response_json = requests.get(url).json()
+if "total_results" not in response_json:
+    print(response_json["message"]["text"])
+elif response_json["total_results"] == "1":
+    print(response_json["slips"][0]["advice"])
+elif response_json["total_results"] > "1":
+    for advice in response_json.get("slips", []):
+        print("-", advice["advice"])

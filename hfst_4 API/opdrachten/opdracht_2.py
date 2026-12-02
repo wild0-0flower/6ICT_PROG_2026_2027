@@ -42,3 +42,11 @@ https://www.openbrewerydb.org/documentation
      Als je random een brouwerij opvraagt, zal je altijd slechts een resultaat bekomen.
 
 """
+import requests, json
+search = input("search = ")
+print(f"zoeken naar {search}...")
+url = "https://www.openbrewerydb.org/documentation"
+response_json = requests.get(url).json()
+
+with open(r"6ICT_PROG_2026_2027\hfst_4 API\oefenmee\one_brewery.json", "w") as fp:
+    json.dump(response_json, fp,)
